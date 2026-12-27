@@ -784,6 +784,28 @@ function C(){const x=state.custom.__cfg;if(x&&x[0]&&x[0].cfg)return x[0].cfg;if(
 function saveCfg(c){state.custom.__cfg=[{id:"cfg",cfg:c,t:Date.now()}];_def=null;save();}
 function edit(fn){const c=JSON.parse(JSON.stringify(C()));fn(c);saveCfg(c);render();}
 const LEGACY={"बुकिंग":"Booking","कार्ड व मेहमान":"Cards & Guests","खरीदारी":"Shopping","दूल्हा-दुल्हन":"Groom & Bride","डांस":"Dance","समाई":"Samai","मायरा":"Mayra"};
+// परिवार का दिया हुआ मेन्यू, 10 और 11 फ़रवरी
+const MENU2=[
+ ["e3","सुबह का नाश्ता","पोहा नमकीन, जलेबी, उपमा"],
+ ["e5","सुबह का खाना","शगुन की वापसी, मीठे चावल/नमकीन पुलाव, खोपरा बरफी, मिक्स वेज, दाल, प्लेन पुरी, पालक पकोड़ी"],
+ ["e5","दोपहर बाराती नाश्ता","राजभोग, काला जाम, समोसा, आलू की चिप्स, भावनगरी गठिया, खमण"],
+ ["e7","शाम का भोजन: मिठाई एवं डेजर्ट","मूंग की दाल का हलवा, मैंगो क्रीम, काजू कतली"],
+ ["e7","शाम का भोजन: मुख्य भोजन","मटर पनीर, दम आलू, तवा सब्जी, दाल, तवा रोटी, पुडी, पापड़ कतरन, नमकीन, आलू बड़ा/मिर्ची बड़ा"],
+ ["e7","शाम का भोजन: स्टॉल","आलू की टिकिया, क्रिस्पी कॉर्न, मंचूरियन, पानी पतासे, रॉब"],
+ ["e8","सुबह का नाश्ता","कड़ी कचोरी, दाल पकवान, इमरती, गाजर का हलवा, संगम बर्फी, भावनगरी गांठिया, चिप्स, चाय"],
+ ["e8","सुबह का खाना: चूरमा एवं मिठाई","गुलाब चूरमा लड्डू, सादा चूरमा लड्डू, केसर श्रीखंड/खिचड़ी"],
+ ["e8","सुबह का खाना: मुख्य भोजन","बाफला बाटी, मसाला बाटी, पुलाव, पापड़, लहसुन की चटनी, दाल, कढी, हरी मिर्च के टीपोरे, मसाला छाछ, सलाद"],
+ ["e9","शाम का भोजन: मिठाई","रस माधुरी, गरम कलाकंद, काजू रोज मिलन बर्फी, घेवर/गुलाब जामुन"],
+ ["e9","शाम का भोजन: मुख्य भोजन","चना मसाला, शिमला पनीर, हल्दी मटर, दाल फ्राई, तवा सब्जी, तंदूर, चपाती/पुड़ी, बूंदी रायता/दही बड़ा, पापड कतरन, नसीराबाद कचोरा, नमकीन, पुलाव"],
+ ["e9","शाम का भोजन: स्टॉल","पानी पतासे, पनीर चिल्लडा, दही पापड़ी, स्प्रिंग रोल, चाऊमीन, राब, कॉफी"]];
+// Once only: put in the family's menu and drop the old starter menus, but keep any the family has edited.
+function useMenu2(c){
+  if(c.menu2||!["e3","e5","e7","e8","e9"].every(id=>c.events.some(e=>e.id===id)))return false;
+  const old=SEC.khana.events.map((m,i)=>["khana-m"+i,m.what,m.items.map(x=>x[0]).join(", ")]);
+  c.menus=c.menus.filter(m=>!old.some(o=>o[0]===m.id&&o[1]===m.name&&o[2]===m.dishes))
+    .concat(MENU2.map(([ev,name,dishes],i)=>({id:"menu2-"+i,ev,name,dishes})));
+  c.menu2=true;return true;
+}
 function migrateCfg(){const x=state.custom.__cfg;if(!x||!x[0]||!x[0].cfg)return false;const c=x[0].cfg;let ch=false;
   c.sections.forEach(s=>{if(LEGACY[s.name]){s.name=LEGACY[s.name];ch=true;}});
   if(c.title==="शादी की तैयारी"){c.title="Wedding Planner";ch=true;}
@@ -791,6 +813,7 @@ function migrateCfg(){const x=state.custom.__cfg;if(!x||!x[0]||!x[0].cfg)return 
   Object.keys(PT).forEach(sid=>{if(c.items.some(i=>i.id==="p-"+sid))return;const lst=c.items.filter(i=>i.sec===sid&&!i.parent);if(!lst.length)return;
     const gid="g-p-"+sid;c.groups.unshift({id:gid,sec:sid,name:"मुख्य काम"});lst.forEach(i=>{i.parent="p-"+sid;});
     c.items.push({id:"p-"+sid,sec:sid,grp:gid,text:PT[sid][0],sub:PT[sid][1],tag:"",ev:sid==="mayra"?"e6":"",after:[],parent:""});ch=true;});
+  if(useMenu2(c))ch=true;
   if(ch){saveCfg(c);}return ch;}
 function ensureCfg(){if(state.custom.__cfg&&state.custom.__cfg[0]){if(ready||!SHEET_URL)migrateCfg();return;}if(SHEET_URL&&!ready)return;saveCfg(C());}
 
