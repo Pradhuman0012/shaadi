@@ -168,7 +168,7 @@ button{cursor:pointer}
 .person .tx{flex:1;min-width:0}.person .tx b{display:block;font-weight:500}.person .tx span{font-size:.8rem;color:var(--muted)}
 .opt{display:flex;align-items:center;gap:12px;width:100%;border:none;background:none;text-align:left;padding:14px 18px;position:relative;color:var(--ink)}
 .opt+.opt::before{content:"";position:absolute;top:0;left:18px;right:0;border-top:1px solid var(--line)}
-.opt>span:first-child{flex:1}.opt.danger{color:var(--urgent)}.opt.armed{background:var(--urgent);color:#fff}
+.opt>span:first-child{flex:1}.opt.danger{color:var(--urgent)}
 .opt small{color:var(--muted)}
 
 /* ---------- sheet ---------- */
@@ -203,7 +203,6 @@ button{cursor:pointer}
 .b{flex:1;height:46px;border-radius:13px;border:1px solid var(--line);background:var(--surface);font-weight:500;color:var(--ink2)}
 .b.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .b.danger{color:var(--urgent)}
-.b.armed{background:var(--urgent);border-color:var(--urgent);color:#fff}
 .hint{font-size:.82rem;color:var(--muted);margin:8px 2px 0}
 
 /* ---------- lock ---------- */
@@ -330,13 +329,13 @@ button{cursor:pointer}
 .viewer{position:fixed;inset:0;z-index:100;background:#0d0b0b;display:flex;flex-direction:column}
 .vtop{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 10px;color:#eee}
 .vbtn{border:1px solid #3a3330;background:#262120;color:#fff;border-radius:999px;padding:8px 16px;font-size:.9rem}
-.vbtn.danger{color:#f0a798}.vbtn.armed{background:#a23b2a;color:#fff;border-color:#a23b2a}
+.vbtn.danger{color:#f0a798}
 .vrail{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .vrail::-webkit-scrollbar{display:none}
 .vslide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;overflow:hidden;touch-action:pan-x}
 .vslide img{max-width:100%;max-height:100%;object-fit:contain;transform-origin:center;user-select:none;-webkit-user-drag:none;will-change:transform}
 .viewer .vb{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 14px);background:none}
-.vhint{color:#8c8279;font-size:.78rem}
+.vhint{color:#8c8279;font-size:.78rem}.vbtn{border-radius:8px;white-space:nowrap;min-height:44px}
 
 .chips2{display:flex;gap:6px;overflow-x:auto;padding:6px 2px 10px;scrollbar-width:none}
 .chips2::-webkit-scrollbar{display:none}
@@ -356,7 +355,6 @@ button{cursor:pointer}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end}
 .sharebtn{display:block;width:100%;margin:4px 0 12px;height:auto;min-height:46px;padding:8px 14px}.sharebtn.over{color:var(--urgent)}
 .step{display:flex;align-items:center;gap:4px}.step button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);font-size:1.3rem;line-height:1}.step button:disabled{opacity:.35}.step b{min-width:28px;text-align:center;font-variant-numeric:tabular-nums}
-.cdel.armed{background:var(--urgent);color:#fff;border-radius:8px;font-size:.85rem}
 
 /* UI: flat ruled blocks, firm headings, small corners */
 .topbar h1{font-weight:700;font-size:1.45rem;letter-spacing:-.005em}
@@ -393,6 +391,91 @@ button{cursor:pointer}
 @media(max-width:380px){.topbar .back:not([hidden])~.sdot{font-size:0;gap:0;border:0;padding:8px}.topbar h1{font-size:1.25rem}}
 @media(min-width:900px){.app,.nav div,.panel{max-width:760px}.fab{right:calc(50% - 380px + 18px)}.tiles{grid-template-columns:repeat(4,1fr)}.tile:last-child:nth-child(odd){grid-column:auto}}
 .vfile{display:block;text-align:center;line-height:38px;cursor:pointer;margin-left:8px}
+/* ---------- layout: one left edge, spacing 8/12/16/24/32, rules in place of boxes ---------- */
+:root{--s1:8px;--s2:12px;--s3:16px;--s4:24px;--s5:32px;--kb:0px;--spring:cubic-bezier(.34,1.4,.64,1)}
+.topbar{padding-left:var(--s3);padding-right:var(--s3)}.seg{padding-left:var(--s3);padding-right:var(--s3)}
+.view{padding:4px var(--s3) 0}
+.card,.list,.sums,.evhead{background:none;border:0;border-radius:0;box-shadow:none}
+.card{margin:0 0 var(--s4)}.hero{margin-bottom:var(--s4)}
+.list,.grp-h+.card,.sums{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.card-h{padding:0 0 4px}.card-sub{padding:0 0 var(--s1)!important}.note-line{padding:var(--s2) 0}.pad{padding:var(--s2) 0 0}
+.grp-h{margin:var(--s4) 0 var(--s1)}.view>.grp-h:first-child{margin-top:var(--s1)}
+.mrow,.secrow,.attn,.opt,.ev,.person{padding-left:0;padding-right:0}
+.mrow+.mrow::before,.secrow+.secrow::before,.attn+.attn::before,.opt+.opt::before,.ev+.ev::before{left:0}
+.person+.person::before{left:50px}.row{padding-left:0}.row+.row::before{left:38px}.rb{padding-right:0}.ck{margin-left:-4px}
+.row:has(.grip)+.row::before{left:66px}.fld input{min-height:50px}.chev{margin-right:2px}.tl{padding:4px 0 0}
+.evhead{padding:0;margin:0 0 var(--s2)}.sechead{margin:var(--s1) 0 var(--s2)}.tools{margin:0 0 var(--s1)}.chips2{padding:4px 0 var(--s2)}
+.totline,.backlnk{margin-left:0;margin-right:0}.hint{margin-left:0;margin-right:0}.fld>span,.lh{margin-left:0}
+.sums{padding:var(--s2) 0;margin-bottom:var(--s3)}.sums div{text-align:left;padding:0 0 0 var(--s2)}.sums div:first-child{padding-left:0}
+.tiles{gap:0 var(--s4);background:none;border:0;border-radius:0;margin-bottom:var(--s5)}
+.tile{background:none;border-top:1px solid var(--line);padding:var(--s2) 0 var(--s3)}
+.empty{text-align:left;padding:var(--s4) 0}.pempty{text-align:left;padding:var(--s3);border-radius:8px}
+.lockbox,.lockbox input{text-align:left}.lockbox .mono{margin:0 0 var(--s3)}.lockbox label{margin-left:0}
+.cpick,.vfile{display:block;width:100%;margin:var(--s1) 0 0}
+/* yellow means "soon" only; event and note tags stay plain */
+.pill.evt,.pill.note{background:var(--surface);color:var(--ink2);box-shadow:inset 0 0 0 1px var(--line)}
+/* one icon family: 24 grid, 1.75 line */
+svg.ic,.nav svg,.fab svg,.x svg,.search svg,.iconbtn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.75!important;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nav svg,.fab svg{width:24px;height:24px}.search svg{color:var(--muted)}
+.lnk,.toggle{display:inline-flex;align-items:center;gap:4px}.topbar .back svg,.backlnk svg{margin-left:-5px}.backlnk{border:0;background:none;color:var(--accent);font-weight:500;padding:6px 0}
+.grip{width:24px;height:44px;margin:0 4px 0 -4px;display:grid;place-items:center}.cdel{width:40px;height:40px;padding:0;display:grid;place-items:center;border-radius:8px}
+
+/* keyboard: the sheet, its Save button and the name picker stay above it */
+.sheet,.popup{bottom:var(--kb)}.panel{max-height:calc(min(88dvh,100dvh - var(--kb) - 12px))}
+#sheetBody>.sh-acts:last-child{position:sticky;bottom:calc(-22px - env(safe-area-inset-bottom,0px));background:var(--surface);padding:12px 0 calc(env(safe-area-inset-bottom,0px) + 14px);margin-bottom:-22px;border-top:1px solid var(--line);z-index:3}
+.panel :is(input,textarea,select){scroll-margin-bottom:96px}.lock{min-height:calc(100dvh - var(--kb))}
+
+/* press */
+button,.paddbtn,.vfile,.ccall,.calls a{touch-action:manipulation}
+:is(.b,.toggle,.nchip,.seg button,.chips2 button,.fab,.iconbtn,.x,.step button,.paddbtn,.pcard){transition:transform .15s,background-color .15s}
+:is(.b,.toggle,.nchip,.seg button,.chips2 button,.fab,.iconbtn,.x,.step button,.paddbtn,.pcard):active{transform:scale(.96)}
+:is(.mrow,.secrow,.attn,.opt,.ev,.person,.rb,.tlb,.tile,.prow,.lrow,.sname):active{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.ev.ro:active{background:none}
+
+/* ---------- motion ---------- */
+/* one tab pill, slides on a spring */
+#nav{position:relative}
+#nav::before{content:"";position:absolute;top:6px;left:calc(100%/var(--n)*(var(--i) + .5) - 26px);width:52px;height:32px;border-radius:8px;background:var(--accent-soft);transition:left .3s var(--spring)}
+.nav button{position:relative}
+/* the tick fills from the bottom, then one soft bounce */
+.ck.pop i,.state.pop i{background:linear-gradient(var(--ok),var(--ok)) bottom/100% 100% no-repeat;animation:fill .26s ease-out,bounce .3s .24s var(--spring)}
+.ck.pop i::after,.state.pop i::after{animation:fade .12s .2s ease both}
+@keyframes fill{from{background-size:100% 0}}
+@keyframes bounce{40%{transform:scale(1.18)}}
+/* only the digits that changed roll */
+.dg{display:inline-block;position:relative;overflow:clip;overflow-clip-margin:2px;vertical-align:bottom}
+.dg,.dg>i{font-style:normal}.dg>i{display:inline-block;animation:dgin .4s var(--spring)}
+.dg::before{content:attr(data-o);position:absolute;inset:0;transform:translateY(-110%);animation:dgout .3s ease-in;opacity:0}
+@keyframes dgin{from{transform:translateY(110%)}}
+@keyframes dgout{from{transform:none;opacity:1}to{transform:translateY(-110%);opacity:1}}
+/* sheet: the screen behind steps back */
+.topbar,.seg,.view,.nav,.fab{transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+body.back :is(.topbar,.seg,.view,.nav,.fab){transform:scale(.92)}
+.sheet{transition:display .25s allow-discrete}.panel{transition:transform .25s ease-in}.scrim{transition:opacity .25s}
+.sheet[hidden]{pointer-events:none}.sheet[hidden] .panel{transform:translateY(100%)}.sheet[hidden] .scrim{opacity:0}
+.toast{z-index:110}body.back .toast{bottom:calc(var(--kb) + env(safe-area-inset-bottom,0px) + 92px);border-radius:8px}.toast{border-radius:8px;width:max-content;max-width:calc(100% - 32px)}
+/* hold one second to confirm */
+.hold{background-image:linear-gradient(var(--urgent),var(--urgent));background-repeat:no-repeat;background-size:0 100%;transition:background-size .2s,color .2s,transform .15s;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.hold.holding{background-size:100% 100%;color:var(--surface);transition:background-size 1s linear,color .2s .4s}
+/* the button becomes its own loader, then draws a tick */
+.b.busy,.b.ok{width:46px;padding:0;color:transparent;position:relative;white-space:nowrap;overflow:hidden}
+.lockbox .b{transition:width .3s cubic-bezier(.2,.8,.2,1),transform .15s}
+.b.busy::after,.paddbtn.busy::before{content:"";width:20px;height:20px;border-radius:50%;border:2px solid var(--accent-ink);border-right-color:transparent;animation:spin .7s linear infinite}
+.b.busy::after{position:absolute;inset:0;margin:auto}
+.paddbtn{display:inline-flex;align-items:center;gap:8px}.paddbtn.busy::before{width:14px;height:14px;border-color:var(--accent);border-right-color:transparent}
+.b.ok svg,.paddbtn.ok svg{stroke-dasharray:24;animation:draw .3s ease-out}
+.b.ok svg{position:absolute;inset:0;margin:auto;color:var(--accent-ink)}
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes draw{from{stroke-dashoffset:24}}
+/* photos: grey card in the exact shape, crossfade, tilt with finger speed */
+.pcard{border-radius:8px;position:relative}.pcard img{opacity:0;transition:opacity .2s}.pcard img[src]{opacity:1}
+.pcard:has(img:not([src]))::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,color-mix(in srgb,var(--ink) 7%,transparent) 50%,transparent 70%) 0/220% 100%;animation:sweep 1.2s linear infinite}
+@keyframes sweep{from{background-position:120% 0}to{background-position:-100% 0}}
+.vslide img{rotate:var(--tilt,0deg);transition:rotate .35s var(--spring)}
+.row.dragging{background:var(--surface);rotate:var(--tilt,0deg);transition:rotate .2s;box-shadow:0 6px 18px -8px rgba(0,0,0,.4)}
+::view-transition-group(photo){animation-duration:.32s;animation-timing-function:cubic-bezier(.2,.8,.2,1);z-index:2}
+::view-transition-old(photo),::view-transition-new(photo){height:100%;width:100%;object-fit:cover}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}body.back :is(.topbar,.seg,.view,.nav,.fab){transform:none}}
 </style>
 </head>
 <body>
@@ -410,7 +493,7 @@ button{cursor:pointer}
   </div>
 </div>
 <div id="app" class="app" hidden>
-  <header class="topbar"><button type="button" class="back" id="back" hidden>‹ Members</button><h1 id="title">Wedding Planner</h1><button type="button" id="themeBtn" class="iconbtn" aria-label="Switch theme"></button><span id="sync" class="sdot">…</span></header>
+  <header class="topbar"><button type="button" class="back" id="back" hidden></button><h1 id="title">Wedding Planner</h1><button type="button" id="themeBtn" class="iconbtn" aria-label="Switch theme"></button><span id="sync" class="sdot">…</span></header>
   <nav id="seg" class="seg" aria-label="Sections" hidden></nav>
   <main id="view" class="view"></main>
   <button type="button" class="fab" id="fab" aria-label="Add new" hidden><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -715,14 +798,33 @@ let statusText="";
 const $=id=>document.getElementById(id);
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
 function btn(cls,text){const b=el("button",cls,text);b.type="button";return b;}
-function svg(path){const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("aria-hidden","true");s.innerHTML=path;return s;}
+function svg(path){const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("aria-hidden","true");s.setAttribute("class","ic");s.innerHTML=path;return s;}
+function backBtn(b,text){b.replaceChildren(svg(ICON.back),document.createTextNode(text));return b;}
 function uid(p){return p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);}
-function twoTap(b,label,confirmLabel,onConfirm){
-  let arm=null;
-  b.onclick=()=>{
-    if(!arm){b.textContent=confirmLabel;b.classList.add("armed");arm=setTimeout(()=>{arm=null;b.textContent=label;b.classList.remove("armed");},3500);return;}
-    clearTimeout(arm);arm=null;b.textContent=label;b.classList.remove("armed");onConfirm();
-  };
+const HOLD_MS=1000,calm=matchMedia("(prefers-reduced-motion:reduce)");
+const tick=ms=>{if(navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))navigator.vibrate(ms||8);};
+// Hold one second to confirm; letting go early cancels. Keyboard and screen readers get a normal confirm box.
+function holdTo(b,label,warn,onConfirm){
+  if(label)b.textContent=label;b.classList.add("hold");
+  let t=0,fired=false;const end=()=>{clearTimeout(t);b.classList.remove("holding");};
+  b.onpointerdown=e=>{if(e.button)return;fired=false;b.classList.add("holding");t=setTimeout(()=>{end();fired=true;tick(20);onConfirm();},HOLD_MS);};
+  b.onpointerup=b.onpointerleave=b.onpointercancel=end;b.oncontextmenu=e=>e.preventDefault();
+  b.onclick=e=>{if(fired){fired=false;return;}if(e.detail===0){if(confirm(warn))onConfirm();return;}toast("Hold for 1 second. "+warn);};
+}
+// Shared photo: `from` morphs into what to() returns once run() has changed the page.
+function morph(from,to,run){
+  if(!from||!document.startViewTransition||calm.matches){run();return;}
+  from.style.viewTransitionName="photo";let n=null;
+  document.startViewTransition(async()=>{from.style.viewTransitionName="";await run();n=to();if(n)n.style.viewTransitionName="photo";}).finished.finally(()=>{if(n)n.style.viewTransitionName="";});
+}
+// Writes txt into e; digits that changed since the last time this key was drawn roll in.
+const lastN={};
+function roll(e,key,txt){
+  txt=String(txt);const o=lastN[key];lastN[key]=txt;e.textContent=txt;
+  if(o===undefined||o===txt||calm.matches)return e;
+  const old=o.padStart(txt.length," ").slice(-txt.length);e.textContent="";
+  [...txt].forEach((c,i)=>{if(c===old[i]||!/\d/.test(c)){e.append(c);return;}const d=el("i","dg");d.dataset.o=/\d/.test(old[i])?old[i]:"";d.append(el("i",null,c));e.append(d);});
+  return e;
 }
 function toast(t){const o=document.querySelector(".toast");if(o)o.remove();const d=el("div","toast",t);d.setAttribute("role","status");document.body.append(d);setTimeout(()=>d.remove(),2200);}
 async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
@@ -736,6 +838,9 @@ const ICON={
  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>',
  search:'<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
  x:'<path d="M6 6l12 12M18 6 6 18"/>',
+ back:'<path d="m15 5-7 7 7 7"/>',
+ check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+ grip:'<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="2.5"/>',
  bed:'<path d="M3 18v-6h18v6M3 15h18M5 12V7h14v5M9 12v-2h6v2"/>'};
 
 /* ---------- config: default built from the old fixed lists ---------- */
@@ -881,12 +986,12 @@ window.addEventListener("popstate",e=>{
 function rowEl(it,opt={}){
   const done=isDone(it),ks0=kids(it.id);
   const li=el("li","row"+(done?" done":""));li.dataset.id=it.id;
-  if(opt.drag){const hd=el("span","grip");hd.setAttribute("aria-hidden","true");hd.textContent="⋮⋮";li.append(hd);}
+  if(opt.drag){const hd=el("span","grip");hd.setAttribute("aria-hidden","true");hd.append(svg(ICON.grip));li.append(hd);}
   const ck=btn("ck");ck.setAttribute("role","checkbox");ck.setAttribute("aria-checked",done);ck.setAttribute("aria-label",it.text);ck.append(el("i"));
-  ck.onclick=()=>{if(ks0.length){openItem(it.id);return;}state.checked[it.id]=!done;save();render();if(!done)toast("Done");};
+  ck.onclick=()=>{if(ks0.length){openItem(it.id);return;}state.checked[it.id]=!done;save();render();if(!done){pop(it.id);toast("Done");}};
   const b=btn("rb"),tx=el("span","tx");
   tx.append(el("span","rt",it.text));
-  const sub=[opt.showSec?(secById(it.sec)||{}).name:"",it.sub].filter(Boolean).join(" — ");
+  const sub=[opt.showSec?(secById(it.sec)||{}).name:"",it.sub].filter(Boolean).join(", ");
   if(sub)tx.append(el("span","rs",sub));
   const m=el("span","rm");
   if(it.tag&&!done)m.append(el("span","pill "+it.tag,it.tag==="urgent"?"Urgent":"Soon"));
@@ -899,19 +1004,21 @@ function rowEl(it,opt={}){
   b.onclick=()=>openItem(it.id);
   li.append(ck,b);return li;
 }
+function pop(id){const k=document.querySelector(`.row[data-id="${CSS.escape(id)}"] .ck`);if(k)k.classList.add("pop");tick();}
 function short(s,n){return s.length>n?s.slice(0,n-1)+"…":s;}
 function itemMap(){const m={};C().items.forEach(i=>m[i.id]=i);return m;}
 function pendingDeps(it){if(!it.after||!it.after.length)return [];const m=itemMap();return it.after.map(id=>m[id]).filter(x=>x&&!isDone(x));}
 function dependents(id){return C().items.filter(i=>(i.after||[]).includes(id));}
 function reaches(from,to){const m=itemMap(),seen=new Set(),st=[from];while(st.length){const x=st.pop();if(x===to)return true;if(seen.has(x))continue;seen.add(x);((m[x]||{}).after||[]).forEach(y=>st.push(y));}return false;}
 let reorder=false;
+const tiltBy=(e,deg,max=4)=>e.style.setProperty("--tilt",Math.max(-max,Math.min(max,deg)).toFixed(2)+"deg");
 function enableDrag(ul){
   ul.querySelectorAll(".grip").forEach(g=>{
     g.addEventListener("pointerdown",e=>{
-      e.preventDefault();const li=g.closest("li");li.classList.add("dragging");
-      const move=ev=>{const y=ev.clientY;const sibs=[...ul.children].filter(x=>x!==li);
+      e.preventDefault();const li=g.closest("li");li.classList.add("dragging");let ly=e.clientY,lt=e.timeStamp,rest=0;
+      const move=ev=>{const y=ev.clientY,was=li.nextSibling;tiltBy(li,(y-ly)/Math.max(1,ev.timeStamp-lt)*2,1.5);ly=y;lt=ev.timeStamp;clearTimeout(rest);rest=setTimeout(()=>tiltBy(li,0),80);const sibs=[...ul.children].filter(x=>x!==li);
         let before=null;for(const s of sibs){const r=s.getBoundingClientRect();if(y<r.top+r.height/2){before=s;break;}}
-        if(before)ul.insertBefore(li,before);else ul.append(li);};
+        if(before!==was){ul.insertBefore(li,before);tick();}};
       const up=()=>{window.removeEventListener("pointermove",move);window.removeEventListener("pointerup",up);window.removeEventListener("pointercancel",up);li.classList.remove("dragging");
         const ids=[...ul.children].map(x=>x.dataset.id).filter(Boolean);
         edit(c=>{const pos=ids.map(id=>c.items.findIndex(i=>i.id===id)).filter(i=>i>=0).sort((a,b)=>a-b);const objs=ids.map(id=>c.items.find(i=>i.id===id)).filter(Boolean);pos.forEach((p,k)=>c.items[p]=objs[k]);});toast("Order saved");};
@@ -924,7 +1031,7 @@ function ring(st){const r=el("div","ring");r.style.setProperty("--p",st.t?Math.r
 function miniBar(st){const m=el("span","mini"),i=el("i");i.style.width=(st.t?st.d/st.t*100:0)+"%";m.append(i);return m;}
 function tools(v){
   const t=el("div","tools"),s=el("label","search");s.append(svg(ICON.search));
-  const inp=el("input");inp.type="search";inp.placeholder="Search (Hindi or English)";inp.value=query;inp.setAttribute("aria-label","Search");
+  const inp=el("input");inp.type="search";inp.placeholder="Search";inp.value=query;inp.setAttribute("aria-label","Search in Hindi or English");
   inp.oninput=()=>{query=inp.value;const p=inp.selectionStart;renderView();const n=document.querySelector(".search input");if(n){n.focus();try{n.setSelectionRange(p,p);}catch(e){}}};
   s.append(inp);
   const tg=btn("toggle","Hide done");tg.setAttribute("aria-pressed",hideDone);tg.onclick=()=>{hideDone=!hideDone;saveUI();renderView();};
@@ -934,7 +1041,7 @@ function tools(v){
 }
 function listOf(items,opt){const ul=el("ul","list");items.forEach(i=>ul.append(rowEl(i,opt)));return ul;}
 function grpHead(title,items){const gs=stats(items),h=el("div","grp-h");h.append(el("h3",null,title),el("span","cnt"+(gs.t&&gs.d===gs.t?" full":""),`${gs.d}/${gs.t}`));return h;}
-function evMeta(e){const d=daysTo(e.date);return [e.time,d===0?"Today":d===1?"Tomorrow":d>1?`in ${d} days`:""].filter(Boolean).join(" — ");}
+function evMeta(e){const d=daysTo(e.date);return [e.time,d===0?"Today":d===1?"Tomorrow":d>1?`in ${d} days`:""].filter(Boolean).join(", ");}
 
 /* ---------- views ---------- */
 function homeView(v){
@@ -946,7 +1053,7 @@ function homeView(v){
   h.append(Object.assign(el("div","mono"),{innerHTML:"शुभ"}),el("p","shri","॥ श्री गणेशाय नमः ॥"),el("h2","names",c.title||"Wedding Planner"));
   const dl=el("p","date");dl.append(document.createTextNode(c.date?fmtDate(c.date,{day:"numeric",month:"long",year:"numeric"}):""));if(c.place){if(c.date)dl.append(el("b",null,"|"));dl.append(document.createTextNode(c.place));}h.append(dl);
   const ct=el("div","count");
-  [[days!=null&&days>=0?days:"–","days to go"],[pct+"%","ready"],[left,"tasks left"]].forEach(([n,l],i)=>{if(i)ct.append(el("span","sep"));const d=el("div");d.append(el("b",null,String(n)),el("span",null,l));ct.append(d);});
+  [[days!=null&&days>=0?days:"–","days to go"],[pct+"%","ready"],[left,"tasks left"]].forEach(([n,l],i)=>{if(i)ct.append(el("span","sep"));const d=el("div");d.append(roll(el("b"),"home-"+l,n),el("span",null,l));ct.append(d);});
   const bar=el("div","hbar"),bi=el("i");bi.style.width=pct+"%";bar.append(bi);h.append(ct,bar);v.append(h);
 
   const ac=el("section","card");ac.append(cardHead("Needs attention"));
@@ -960,7 +1067,7 @@ function homeView(v){
   const ec=el("section","card");ec.append(cardHead("Schedule","All events",()=>go("events")));
   const tl=el("ol","tl");
   sortedEvents().forEach(e=>{const its=allTasks().filter(i=>i.ev===e.id),s=stats(its);const li=el("li");const b=btn("tlb");
-    const d=el("div");d.append(el("b",null,e.name),el("span",null,fmtDate(e.date,{day:"numeric",month:"short"})+(e.time?" — "+e.time:"")));
+    const d=el("div");d.append(el("b",null,e.name),el("span",null,fmtDate(e.date,{day:"numeric",month:"short"})+(e.time?", "+e.time:"")));
     b.append(d);if(s.t)b.append(el("span","cnt"+(s.d===s.t?" full":""),`${s.d}/${s.t}`));b.onclick=()=>go("events",{ev:e.id});li.append(b);
     if(e.date&&daysTo(e.date)<0)li.classList.add("past");tl.append(li);});
   ec.append(tl);v.append(ec);
@@ -982,7 +1089,7 @@ function eventsView(v){
     const e=evById(view.ev);if(!e){view.ev=null;return eventsView(v);}
     const c=C(),its=allTasks().filter(i=>i.ev===e.id),st=stats(its),menus=c.menus.filter(m=>m.ev===e.id);
     const hd=el("section","evhead");
-    hd.append(el("span","w",fmtDate(e.date)+(e.time?" — "+e.time:"")),el("h2",null,e.name));
+    hd.append(el("span","w",fmtDate(e.date)+(e.time?", "+e.time:"")),el("h2",null,e.name));
     if(e.note)hd.append(el("p",null,e.note));
     const meta=el("div","sechead");meta.append(ring(st),el("p",null,its.length?`${st.t-st.d} left, ${st.d} done`:"No tasks linked to this event"));hd.append(meta);
     const pl=plates(e.id);if(pl.yes||pl.wait)hd.append(el("p",null,`Guests: ${pl.yes} coming, ${pl.wait} no reply`));
@@ -1007,7 +1114,7 @@ function eventsView(v){
   });
   const gen=allTasks().filter(i=>!i.ev),gs=stats(gen);
   if(gen.length){const h=el("div","grp-h");h.append(el("h3",null,"Tasks not linked to an event"),el("span","cnt",`${gs.d}/${gs.t}`));v.append(h);
-    const card2=el("div","card");const r=btn("secrow");const tx=el("span","tx");tx.append(el("b",null,"General prep"),el("span",null,`${gs.t-gs.d} left — see Lists tab`));r.append(tx,miniBar(gs),el("span","chev"));r.onclick=()=>go("lists");card2.append(r);v.append(card2);}
+    const card2=el("div","card");const r=btn("secrow");const tx=el("span","tx");tx.append(el("b",null,"General prep"),el("span",null,`${gs.t-gs.d} left, see the Lists tab`));r.append(tx,miniBar(gs),el("span","chev"));r.onclick=()=>go("lists");card2.append(r);v.append(card2);}
   const mc=C().menus.filter(m=>!m.ev||!evById(m.ev));
   if(mc.length){v.append(grpHead("Other menus",[]));v.lastChild.querySelector(".cnt").textContent="";const card3=el("div","card");mc.forEach(m=>card3.append(menuRow(m,false)));v.append(card3);}
 }
@@ -1019,17 +1126,17 @@ function menuRow(m,inEvent){
 function listsView(v){
   const c=C();if(!c.sections.length){v.append(el("p","empty","No lists yet."));return;}
   if(view.flt){const arr=allTasks().filter(i=>!isDone(i)&&(view.flt==="urgent"?i.tag==="urgent":pendingDeps(i).length>0));
-    const hd=el("div","sechead");const bk=btn("toggle","‹ All lists");bk.onclick=()=>{view.flt=null;render();};hd.append(el("p",null,(view.flt==="urgent"?"Urgent tasks":"Blocked by other tasks")+": "+arr.length),bk);v.append(hd);
+    const hd=el("div","sechead");const bk=backBtn(btn("toggle"),"All lists");bk.onclick=()=>{view.flt=null;render();};hd.append(el("p",null,(view.flt==="urgent"?"Urgent tasks":"Blocked by other tasks")+": "+arr.length),bk);v.append(hd);
     if(!arr.length)v.append(el("p","empty","Nothing here."));else v.append(listOf(arr,{showSec:true}));return;}
   const sid=secById(view.sec)?view.sec:c.sections[0].id;view.sec=sid;const sec=secById(sid);
   const groups=groupsOfSec(sid),st=stats(itemsOfSec(sid));
-  const head=el("div","sechead");head.append(ring(st),el("p",null,`${st.d} / ${st.t} done${sec.desc?" — "+sec.desc:""}`));v.append(head);
+  const head=el("div","sechead");head.append(ring(st),el("p",null,`${st.d} / ${st.t} done${sec.desc?". "+sec.desc:""}`));v.append(head);
   tools(v);let shown=0;
   groups.forEach(({g,items})=>{const x=items.filter(match).filter(i=>!(hideDone&&isDone(i)));if(!x.length)return;
     const ul=listOf(x.map(i=>{const pre=g.name+": ";return i.text.startsWith(pre)?Object.assign({},i,{text:i.text.slice(pre.length)}):i;}),{drag:reorder&&isAdmin});
     if(reorder&&isAdmin)enableDrag(ul);
     v.append(grpHead(g.name,items),ul);shown+=x.length;});
-  if(reorder&&isAdmin)v.insertBefore(Object.assign(el("p","card-sub","Hold ⋮⋮ and drag up or down. Order saves automatically."),{style:"padding:2px 6px 0"}),v.children[2]||null);
+  if(reorder&&isAdmin)v.insertBefore(Object.assign(el("p","card-sub","Hold the dots and drag up or down. Order saves automatically."),{style:"padding:2px 6px 0"}),v.children[2]||null);
   if(!shown)v.append(el("p","empty",query?"No matches.":hideDone?"All tasks in this list are done.":"Nothing here yet."));
 }
 function teamView(v){
@@ -1080,7 +1187,7 @@ function adminView(v){
     const off=btn("opt danger");off.append(el("span",null,"Turn off admin mode"));off.onclick=()=>{try{localStorage.removeItem(KEY+"-admin");}catch(e){}isAdmin=false;go("home");toast("Admin mode off");};card.append(off);
     v.append(card);return;
   }
-  const bb=btn("lnk backlnk","‹ Back");bb.onclick=back;v.append(bb);
+  const bb=backBtn(btn("lnk backlnk"),"Back");bb.onclick=back;v.append(bb);
   if(p==="tasks"){
     const tb=el("div","tools"),sl=el("label","search");sl.append(svg(ICON.search));const inp=el("input");inp.type="search";inp.placeholder="Search tasks to edit";inp.value=aq;sl.append(inp);
     const ad=btn("toggle","+ Add");ad.onclick=()=>openItemEdit(null,{sec:view.sec||(c.sections[0]||{}).id});tb.append(sl,ad);v.append(tb);
@@ -1095,7 +1202,7 @@ function adminView(v){
     inp.oninput=()=>{aq=inp.value;paint();};paint();
   }else if(p==="events"){
     const card=el("section","card");card.append(cardHead("Events","+ Add",()=>openEventEdit(null)));
-    sortedEvents().forEach(e=>{const b=btn("ev");b.append(el("span","w",fmtDate(e.date,{day:"numeric",month:"short",year:"numeric"})+(e.time?" — "+e.time:"")),el("b",null,e.name),el("span","chev"));b.onclick=()=>openEventEdit(e.id);card.append(b);});
+    sortedEvents().forEach(e=>{const b=btn("ev");b.append(el("span","w",fmtDate(e.date,{day:"numeric",month:"short",year:"numeric"})+(e.time?", "+e.time:"")),el("b",null,e.name),el("span","chev"));b.onclick=()=>openEventEdit(e.id);card.append(b);});
     v.append(card);
   }else if(p==="sections"){
     const card=el("section","card");card.append(cardHead("Lists","+ Add",()=>openSectionEdit(null)));
@@ -1110,8 +1217,8 @@ function adminView(v){
     const card=el("section","card");card.append(cardHead("Start a new wedding"));
     card.append(el("p","card-sub","Use this app for another wedding. Option 1 keeps all events, lists and menus and clears ticks, names, notes, guests, rooms and money. Option 2 keeps list names and groups and clears everything else."));
     const box=el("div","pad");
-    const a=btn("b","New wedding (keep lists)");twoTap(a,"New wedding (keep lists)","Confirm? Ticks, notes, guests, rooms and money will be cleared",()=>{state.checked={};state.who={};state.note={};state.photos={};state.contacts={};KINDS.forEach(k=>delete state.custom["__"+k]);save();toast("Ready — now fill in the details");openInfo();});
-    const b2=btn("b danger","Start empty");twoTap(b2,"Start empty","Confirm? Everything will be removed",()=>{state.checked={};state.who={};state.note={};state.photos={};state.contacts={};KINDS.forEach(k=>delete state.custom["__"+k]);edit(c=>{c.events=[];c.items=[];c.menus=[];c.title="Wedding Planner";c.date="";c.place="";c.note="";});toast("Cleared");openInfo();});
+    const a=btn("b","New wedding (keep lists)");holdTo(a,"Hold: new wedding, keep lists","Ticks, notes, guests, rooms and money will be cleared.",()=>{state.checked={};state.who={};state.note={};state.photos={};state.contacts={};KINDS.forEach(k=>delete state.custom["__"+k]);save();toast("Ready — now fill in the details");openInfo();});
+    const b2=btn("b danger","Start empty");holdTo(b2,"Hold: start empty","Everything will be removed.",()=>{state.checked={};state.who={};state.note={};state.photos={};state.contacts={};KINDS.forEach(k=>delete state.custom["__"+k]);edit(c=>{c.events=[];c.items=[];c.menus=[];c.title="Wedding Planner";c.date="";c.place="";c.note="";});toast("Cleared");openInfo();});
     box.append(a,b2);card.append(box);v.append(card);
   }else if(p==="cfg"){
     const card=el("section","card");card.append(cardHead("Copy / Import setup"));
@@ -1119,7 +1226,7 @@ function adminView(v){
     const box=el("div","pad");const out=el("textarea","movebox");out.readOnly=true;out.hidden=true;
     const cp=btn("b","Copy setup");cp.onclick=async()=>{const x=JSON.parse(JSON.stringify(C()));delete x.adminHash;out.value=JSON.stringify(x);out.hidden=false;out.select();try{await navigator.clipboard.writeText(out.value);toast("Copied");}catch(e){toast("Copy it from the box");}};
     const inp=el("textarea","movebox");inp.placeholder="Paste setup here";
-    const im=btn("b primary","Import setup");twoTap(im,"Import setup","Confirm? Current setup will be replaced",()=>{let d;try{d=JSON.parse(inp.value.trim());}catch(e){d=null;}
+    const im=btn("b primary","Import setup");holdTo(im,"Hold to import setup","The current setup will be replaced.",()=>{let d;try{d=JSON.parse(inp.value.trim());}catch(e){d=null;}
       if(!d||!Array.isArray(d.events)||!Array.isArray(d.items)||!Array.isArray(d.sections)){toast("Invalid setup");return;}
       const h=C().adminHash;d.adminHash=h;d.groups=d.groups||[];d.menus=d.menus||[];saveCfg(d);render();toast("Setup imported");});
     box.append(cp,out,inp,im);card.append(box);v.append(card);
@@ -1129,8 +1236,10 @@ function evOptions(sel,cur){const o0=el("option",null,"No event");o0.value="";se
 function selField(label){const w=el("label","fld");w.append(el("span",null,label));const s=el("select");w.append(s);return {wrap:w,input:s};}
 
 /* ---------- sheet ---------- */
-function openSheet(build){sheetOnClose=null;const wasOpen=!$("sheet").hidden;const b=$("sheetBody");b.innerHTML="";build(b);$("sheet").hidden=false;document.body.style.overflow="hidden";$("panel").scrollTop=0;if(!wasOpen){remember();history.pushState({sheet:1,v:snap()},"");}}
-function closeSheet(fromPop){if($("sheet").hidden)return;if(sheetOnClose){const f=sheetOnClose;sheetOnClose=null;f();}$("sheet").hidden=true;document.body.style.overflow="";pendingRender=false;render();if(fromPop!==true&&history.state&&history.state.sheet){ignorePop++;history.back();}}
+// The bar, page and tabs shrink around the same point, the middle of the screen, so they move as one picture.
+function recede(){document.querySelectorAll(".topbar,.seg,.view,.nav,.fab").forEach(e=>{const q=e.getBoundingClientRect();e.style.transformOrigin=`${innerWidth/2-q.left}px ${innerHeight/2-q.top}px`;});document.body.classList.add("back");}
+function openSheet(build){sheetOnClose=null;const wasOpen=!$("sheet").hidden;if(!wasOpen)recede();const b=$("sheetBody");b.innerHTML="";build(b);$("sheet").hidden=false;document.body.style.overflow="hidden";$("panel").scrollTop=0;if(!wasOpen){remember();history.pushState({sheet:1,v:snap()},"");}}
+function closeSheet(fromPop){if($("sheet").hidden)return;if(sheetOnClose){const f=sheetOnClose;sheetOnClose=null;f();}$("sheet").hidden=true;document.body.style.overflow="";document.body.classList.remove("back");pendingRender=false;render();if(fromPop!==true&&history.state&&history.state.sheet){ignorePop++;history.back();}}
 $("scrim").onclick=()=>closeSheet();
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet();});
 function sheetTop(b,eyebrow,title,sub){
@@ -1168,8 +1277,10 @@ async function uploadPhoto(file,itemId){const {data,mime}=await compressImage(fi
   const r=await fetch(SHEET_URL,{method:"POST",body:JSON.stringify({code,action:"upload",name:"task-"+itemId+"-"+Date.now()+".jpg",mime,data})});
   const j=await r.json();if(!j.ok||!j.id)throw new Error("noupload");photoCache[j.id]="data:"+mime+";base64,"+data;return j.id;}
 let viewerEl=null;
-function closeViewer(fromPop,after){if(!viewerEl)return;viewerEl.remove();viewerEl=null;if(fromPop!==true){ignorePop++;history.back();}after&&after();}
-function openViewer(itemId,startIdx,after){
+function closeViewer(fromPop,after){if(!viewerEl)return;const o=viewerEl;viewerEl=null;
+  if(after)o.remove();else morph(o.photo(),()=>document.querySelectorAll(".prail .pcard img")[o.at()],()=>o.remove());
+  if(fromPop!==true){ignorePop++;history.back();}after&&after();}
+function openViewer(itemId,startIdx,after,from){
   const ids=(state.photos[itemId]||[]).slice();if(!ids.length)return;
   const o=el("div","viewer"),top=el("div","vtop"),cnt=el("span"),cl=btn("vbtn","Close");top.append(cnt,cl);
   const rail=el("div","vrail");o.append(top,rail);
@@ -1178,7 +1289,9 @@ function openViewer(itemId,startIdx,after){
   let cur=Math.min(startIdx||0,S.length-1);
   const upd=()=>{cnt.textContent=(cur+1)+" / "+S.length;};upd();
   const lock=q=>{const z=q.sc>1.02;rail.style.overflowX=z?"hidden":"auto";q.s.style.touchAction=z?"none":"pan-x";};
-  rail.addEventListener("scroll",()=>{const i=Math.round(rail.scrollLeft/rail.clientWidth);if(i!==cur&&i>=0&&i<S.length){const p=S[cur];p.sc=1;p.x=p.y=0;tf(p);lock(p);cur=i;upd();}});
+  let lx=0,lt=0,rest=0;
+  rail.addEventListener("scroll",ev=>{const x=rail.scrollLeft;if(lt)tiltBy(rail,(lx-x)/Math.max(1,ev.timeStamp-lt)*2);lx=x;lt=ev.timeStamp;clearTimeout(rest);rest=setTimeout(()=>{lt=0;tiltBy(rail,0);},80);
+    const i=Math.round(rail.scrollLeft/rail.clientWidth);if(i!==cur&&i>=0&&i<S.length){const p=S[cur];p.sc=1;p.x=p.y=0;tf(p);lock(p);cur=i;upd();tick();}});
   S.forEach(q=>{
     const pts=new Map();let d0=0,sc0=1,last=0,pan=null;
     q.s.addEventListener("pointerdown",e=>{try{q.s.setPointerCapture(e.pointerId);}catch(x){}pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
@@ -1193,18 +1306,18 @@ function openViewer(itemId,startIdx,after){
     lock(q);
   });
   const vb=el("div","vb"),dl=btn("vbtn danger","Delete photo");
-  twoTap(dl,"Delete photo","Tap again to delete",()=>{const pid=S[cur].pid;state.photos[itemId]=(state.photos[itemId]||[]).filter(x=>x!==pid);if(!state.photos[itemId].length)delete state.photos[itemId];save();
+  holdTo(dl,"Hold to delete","This photo will be deleted.",()=>{const pid=S[cur].pid;state.photos[itemId]=(state.photos[itemId]||[]).filter(x=>x!==pid);if(!state.photos[itemId].length)delete state.photos[itemId];save();
     if(SHEET_URL)fetch(SHEET_URL,{method:"POST",body:JSON.stringify({code,action:"photo_del",id:pid})}).catch(()=>{});closeViewer(false,after);toast("Photo deleted");});
-  vb.append(el("span","vhint","Pinch or double-tap to zoom · swipe for next"),dl);o.append(vb);
-  cl.onclick=()=>closeViewer(false,after);
-  document.body.append(o);viewerEl=o;remember();history.pushState({viewer:1,v:snap()},"");
+  vb.append(el("span","vhint","Pinch to zoom, swipe for next"),dl);o.append(vb);
+  cl.onclick=()=>closeViewer(false);o.photo=()=>S[cur].im;o.at=()=>cur;
+  morph(from,()=>S[cur].im,async()=>{document.body.append(o);rail.scrollLeft=cur*rail.clientWidth;if(from)await S[cur].im.decode().catch(()=>{});});viewerEl=o;remember();history.pushState({viewer:1,v:snap()},"");
   requestAnimationFrame(()=>{rail.scrollLeft=cur*rail.clientWidth;});
 }
 function contactsBlock(it){
   const cb=el("div","cblock");cb.append(el("div","lh","Contacts (vendor, person)"));const cl=el("div");cb.append(cl);
   const paint=()=>{cl.innerHTML="";(state.contacts[it.id]||[]).forEach((c,i)=>{const row=el("div","crow"),t=el("div","ctx");t.append(el("b",null,c.n||"—"),el("span",null,c.p||""));row.append(t);
     if(c.p){const a=el("a","ccall","Call");a.href="tel:"+String(c.p).replace(/[\s-]/g,"");row.append(a);}
-    const x=btn("cdel","✕");x.setAttribute("aria-label","Remove contact");x.onclick=()=>{state.contacts[it.id].splice(i,1);if(!state.contacts[it.id].length)delete state.contacts[it.id];save();paint();};row.append(x);cl.append(row);});};
+    const x=btn("cdel");x.append(svg(ICON.x));x.setAttribute("aria-label","Remove contact");x.onclick=()=>{state.contacts[it.id].splice(i,1);if(!state.contacts[it.id].length)delete state.contacts[it.id];save();paint();};row.append(x);cl.append(row);});};
   paint();
   const form=el("div","cadd"),ni=el("input"),pi=el("input"),ad=btn("b primary","Add");ni.placeholder="Name";pi.placeholder="Phone";pi.type="tel";
   const add=(n,p)=>{if(!n&&!p)return;(state.contacts[it.id]=state.contacts[it.id]||[]).push({n:n||"",p:p||""});save();ni.value="";pi.value="";paint();};
@@ -1233,9 +1346,9 @@ function photosBlock(it){
   inp.type="file";inp.accept="image/*";inp.hidden=true;lab.append(sp,inp);hd.append(ttl,lab);pb.append(hd);
   const rail=el("div","prail");pb.append(rail);
   const paint=()=>{rail.innerHTML="";const ids=state.photos[it.id]||[];ttl.textContent="Photos & receipts"+(ids.length?" ("+ids.length+")":"");
-    ids.forEach((pid,i)=>{const t=btn("pcard"),im=el("img");im.alt="photo";t.append(im);getPhoto(pid).then(d=>{im.src=d;}).catch(()=>{t.textContent="!";});t.onclick=()=>openViewer(it.id,i,paint);rail.append(t);});
+    ids.forEach((pid,i)=>{const t=btn("pcard"),im=el("img");im.alt="photo";t.append(im);getPhoto(pid).then(d=>{im.src=d;}).catch(()=>{t.textContent="!";});t.onclick=()=>openViewer(it.id,i,paint,im.src?im:null);rail.append(t);});
     if(!ids.length)rail.append(el("div","pempty","No photos yet. Add a receipt or a product photo."));};
-  inp.onchange=async()=>{const f=inp.files[0];inp.value="";if(!f)return;sp.textContent="Uploading…";try{const id=await uploadPhoto(f,it.id);(state.photos[it.id]=state.photos[it.id]||[]).push(id);save();toast("Photo added");}catch(e){toast(e.message==="noupload"?"Upload failed — check the Apps Script deployment":"Could not read the photo");}sp.textContent="+ Add photo";paint();};
+  inp.onchange=async()=>{const f=inp.files[0];inp.value="";if(!f)return;sp.textContent="Uploading…";lab.classList.add("busy");let ok=false;try{const id=await uploadPhoto(f,it.id);(state.photos[it.id]=state.photos[it.id]||[]).push(id);save();ok=true;toast("Photo added");}catch(e){toast(e.message==="noupload"?"Upload failed — check the Apps Script deployment":"Could not read the photo");}lab.classList.remove("busy");paint();if(ok){sp.textContent="Added";sp.before(svg(ICON.check));lab.classList.add("ok");await new Promise(f=>setTimeout(f,900));lab.classList.remove("ok");lab.querySelector("svg").remove();}sp.textContent="+ Add photo";};
   paint();return pb;
 }
 let sheetOnClose=null;
@@ -1245,10 +1358,10 @@ function openItem(id){
   let done=isParent?false:!!state.checked[it.id],discard=false;
   openSheet(b=>{
     const e=evById(it.ev),s=secById(it.sec);
-    sheetTop(b,[s&&s.name,e&&e.name,par&&("in: "+short(par.text,24))].filter(Boolean).join(" — "),it.text,it.sub);
+    sheetTop(b,[s&&s.name,e&&e.name,par&&("in: "+short(par.text,24))].filter(Boolean).join(", "),it.text,it.sub);
     const st=btn("state");const subHolder=el("div");
     const paint=()=>{st.className="state"+(done?" on":"");st.innerHTML="";st.append(el("i"));const x=el("span");x.append(el("b",null,done?"Completed":"Pending"),el("br"),el("small",null,done?"Tap to mark as pending":"Tap when the task is done"));st.append(x);};
-    if(isParent)b.append(subHolder);else{paint();st.onclick=()=>{done=!done;paint();};b.append(st);}
+    if(isParent)b.append(subHolder);else{paint();st.onclick=()=>{done=!done;paint();if(done){st.classList.add("pop");tick();}};b.append(st);}
     let assigned=normN(state.who[it.id]);
     const af=el("div","fld");af.append(el("span",null,"Assigned to"));
     const ab=btn("assignbtn");
@@ -1267,7 +1380,7 @@ function openItem(id){
       ks.forEach(k=>{if(k.grp!==lg){lg=k.grp;subHolder.append(el("div","lh",gn[k.grp]||"Other"));}
         const r=el("div","srow"),cb=btn("ck");cb.setAttribute("role","checkbox");cb.append(el("i"));
         const pk=()=>{cb.setAttribute("aria-checked",!!state.checked[k.id]);r.classList.toggle("done",!!state.checked[k.id]);};
-        cb.onclick=()=>{state.checked[k.id]=!state.checked[k.id];save();pk();upd();};
+        cb.onclick=()=>{state.checked[k.id]=!state.checked[k.id];save();pk();upd();cb.classList.toggle("pop",!!state.checked[k.id]);};
         const nb=btn("sname");nb.append(el("span",null,k.text));nm(k.id).forEach(x=>nb.append(el("small",null,x)));
         nb.onclick=()=>{commit();sheetOnClose=null;openItem(k.id);};pk();r.append(cb,nb);subHolder.append(r);});}
     const m=itemMap(),pre=(it.after||[]).map(x=>m[x]).filter(Boolean),post=dependents(it.id);
@@ -1330,7 +1443,7 @@ function openMergePicker(id){
     pickerList(b,id,sel,false);
     const acts=el("div","sh-acts sticky"),cn=btn("b","Cancel"),sv=btn("b primary","Merge");
     cn.onclick=()=>closeSheet();
-    twoTap(sv,"Merge","Confirm merge?",()=>{const t=[...sel][0];if(!t){toast("Pick a task first");return;}mergeItems(id,t);closeSheet();toast("Merged");});
+    holdTo(sv,"Hold to merge","This task will be merged into the one you picked.",()=>{const t=[...sel][0];if(!t){toast("Pick a task first");return;}mergeItems(id,t);closeSheet();toast("Merged");});
     acts.append(cn,sv);b.append(acts);
   });
 }
@@ -1357,7 +1470,7 @@ function openItemEdit(id,def){
         const pr=fp.input.value,px=pr?c.items.find(x=>x.id===pr):null;const o={id:it.id,sec:px?px.sec:fs.input.value,grp,text,sub:f2.input.value.trim(),tag:ft.input.value,ev:fe.input.value,after:it.after||[],parent:pr};
         const i=c.items.findIndex(x=>x.id===it.id);if(i>=0)c.items[i]=o;else c.items.push(o);});
       closeSheet();toast("Saved");};
-    if(id){const nk=kids(id).length;const db=btn("b danger","Delete");twoTap(db,"Delete",nk?"Delete task + "+nk+" subtasks?":"Confirm delete?",()=>{edit(c=>{c.items=c.items.filter(x=>x.id!==id&&x.parent!==id);});closeSheet();toast("Deleted");});acts.append(db);}
+    if(id){const nk=kids(id).length;const db=btn("b danger","Delete");holdTo(db,"Hold to delete",nk?"This task and its "+nk+" subtasks will be deleted.":"This task will be deleted.",()=>{edit(c=>{c.items=c.items.filter(x=>x.id!==id&&x.parent!==id);});closeSheet();toast("Deleted");});acts.append(db);}
     acts.append(sv);b.append(acts);if(!id)setTimeout(()=>f1.input.focus(),60);
   });
 }
@@ -1370,7 +1483,7 @@ function openEventEdit(id){
     const acts=el("div","sh-acts"),sv=btn("b primary","Save");
     sv.onclick=()=>{const name=f1.input.value.trim();if(!name){f1.input.focus();return;}
       edit(c=>{const o={id:e.id,name,date:f2.input.value,time:f3.input.value.trim(),note:f4.input.value.trim()};const i=c.events.findIndex(x=>x.id===e.id);if(i>=0)c.events[i]=o;else c.events.push(o);});closeSheet();toast("Saved");};
-    if(id){const db=btn("b danger","Delete");twoTap(db,"Delete","Confirm delete?",()=>{edit(c=>{c.events=c.events.filter(x=>x.id!==id);c.items.forEach(i=>{if(i.ev===id)i.ev="";});c.menus.forEach(m=>{if(m.ev===id)m.ev="";});});if(view.ev===id)view.ev=null;closeSheet();});acts.append(db);}
+    if(id){const db=btn("b danger","Delete");holdTo(db,"Hold to delete","This will be deleted.",()=>{edit(c=>{c.events=c.events.filter(x=>x.id!==id);c.items.forEach(i=>{if(i.ev===id)i.ev="";});c.menus.forEach(m=>{if(m.ev===id)m.ev="";});});if(view.ev===id)view.ev=null;closeSheet();});acts.append(db);}
     acts.append(sv);b.append(acts);
   });
 }
@@ -1384,7 +1497,7 @@ function openMenuEdit(id,def){
     const acts=el("div","sh-acts"),sv=btn("b primary","Save");
     sv.onclick=()=>{const name=f1.input.value.trim();if(!name){f1.input.focus();return;}
       edit(c=>{const o={id:m.id,ev:fe.input.value,name,dishes:f3.input.value.trim()};const i=c.menus.findIndex(x=>x.id===m.id);if(i>=0)c.menus[i]=o;else c.menus.push(o);});closeSheet();toast("Saved");};
-    if(id){const db=btn("b danger","Delete");twoTap(db,"Delete","Confirm delete?",()=>{edit(c=>{c.menus=c.menus.filter(x=>x.id!==id);});closeSheet();});acts.append(db);}
+    if(id){const db=btn("b danger","Delete");holdTo(db,"Hold to delete","This will be deleted.",()=>{edit(c=>{c.menus=c.menus.filter(x=>x.id!==id);});closeSheet();});acts.append(db);}
     acts.append(sv);b.append(acts);
   });
 }
@@ -1406,7 +1519,7 @@ function openSectionEdit(id){
     sv.onclick=()=>{const name=f1.input.value.trim();if(!name){f1.input.focus();return;}
       edit(c=>{const o={id:s.id,name,desc:f2.input.value.trim()};const i=c.sections.findIndex(x=>x.id===s.id);if(i>=0)c.sections[i]=o;else c.sections.push(o);
         c.groups=c.groups.filter(g=>g.sec!==s.id).concat(gs.map(g=>({id:g.id,sec:s.id,name:g.name.trim()||"Group"})));});closeSheet();toast("Saved");};
-    if(id){const db=btn("b danger","Delete");twoTap(db,"Delete","Confirm delete?",()=>{edit(c=>{c.sections=c.sections.filter(x=>x.id!==id);c.groups=c.groups.filter(g=>g.sec!==id);c.items=c.items.filter(x=>x.sec!==id);});closeSheet();});acts.append(db);}
+    if(id){const db=btn("b danger","Delete");holdTo(db,"Hold to delete","This list and all its tasks will be deleted.",()=>{edit(c=>{c.sections=c.sections.filter(x=>x.id!==id);c.groups=c.groups.filter(g=>g.sec!==id);c.items=c.items.filter(x=>x.sec!==id);});closeSheet();});acts.append(db);}
     acts.append(sv);b.append(acts);
   });
 }
@@ -1506,7 +1619,7 @@ function giftCalc(g){const need=(g.to||0)*(g.per||1)+(g.spare||0),buy=Math.max(0
 function plates(evId){const g=R("guest").filter(x=>(x.evs||[]).includes(evId)),yes=add(g.filter(x=>x.rep==="yes"),x=>x.n),buf=SETT().buf||0;return {yes,wait:add(g.filter(x=>!x.rep),x=>x.n),make:yes+Math.ceil(yes*buf/100)};}
 
 /* pieces */
-function sums(v,rows){const s=el("section","sums");rows.forEach(([n,l,cls])=>{const d=el("div",cls||"");d.append(el("b",null,String(n)),el("span",null,l));s.append(d);});v.append(s);}
+function sums(v,rows){const s=el("section","sums");rows.forEach(([n,l,cls])=>{const d=el("div",cls||"");d.append(roll(el("b"),view.sub+"-"+l,n),el("span",null,l));s.append(d);});v.append(s);}
 function recRow(title,sub,pills,right,fn){const b=btn("mrow"),tx=el("span","tx");tx.append(el("b",null,title));if(sub)tx.append(el("span","s",sub));
   const m=el("span","rm");(pills||[]).filter(Boolean).forEach(([t,c])=>m.append(el("span","pill "+c,t)));tx.append(m);b.append(tx);if(right)b.append(el("span","amt",right));b.append(el("span","chev"));b.onclick=fn;return b;}
 function finder(v,ph,chips){
@@ -1526,7 +1639,7 @@ function pickEvents(cur){const w=el("div","fld"),c=el("div","namechips");w.appen
     evs.forEach(e=>{const b=btn("nchip"+(set.has(e.id)?" on":""),e.name);b.setAttribute("aria-pressed",set.has(e.id));b.onclick=()=>{set.has(e.id)?set.delete(e.id):set.add(e.id);paint();};c.append(b);});};paint();
   return {wrap:w,get value(){return evs.filter(e=>set.has(e.id)).map(e=>e.id);}};}
 function formActs(b,kind,id,saveFn,after){const a=el("div","sh-acts sticky"),sv=btn("b primary","Save");sv.onclick=()=>{if(saveFn()!==false){closeSheet();toast("Saved");}};
-  if(id){const d=btn("b danger","Delete");twoTap(d,"Delete","Confirm delete?",()=>{after&&after();delRec(kind,id);closeSheet();toast("Deleted");});a.append(d);}a.append(sv);b.append(a);}
+  if(id){const d=btn("b danger","Delete");holdTo(d,"Hold to delete","This entry will be deleted.",()=>{after&&after();delRec(kind,id);closeSheet();toast("Deleted");});a.append(d);}a.append(sv);b.append(a);}
 function need(f){if(f.input.value.trim())return true;f.input.focus();toast("Please fill in: "+f.wrap.firstChild.textContent);return false;}
 
 /* views */
@@ -1699,7 +1812,7 @@ function openCost(id){
     const nf=field("Vendor or purchase","text",c.name,"e.g. Tent, caterer, jewellery"),am=numField("Total amount",c.amt,"₹"),du=field("Pay by","date",c.due),nt=field("Notes","textarea",c.note);autosize(nt.input);b.append(nf.wrap,pair(am,du),nt.wrap);
     const pa=numField(id?"New payment":"Advance paid",0,"₹"),pd=field("Paid on","date",""),pb=field("Paid by","text","");pb.input.setAttribute("list","names");
     if(id){const box=el("div","cblock"),h=el("div","lh"),ul=el("div");box.append(h,ul);const paint=()=>{const now=recById("cost",id);if(!now)return;h.textContent=`Payments: ${rs(paidOf(now))} paid, ${rs(Math.max(0,(now.amt||0)-paidOf(now)))} left`;ul.innerHTML="";
-      (now.pay||[]).forEach(p=>{const row=el("div","crow"),t=el("div","ctx"),x=btn("cdel","✕");t.append(el("b",null,rs(p.amt)),el("span",null,[p.date&&shortDate(p.date),p.by].filter(Boolean).join(", ")));x.setAttribute("aria-label","Remove payment");twoTap(x,"✕","Remove?",()=>{const cur=recById("cost",id);putRec("cost",{id,pay:(cur.pay||[]).filter(y=>y.id!==p.id)});paint();});row.append(t,x);ul.append(row);});};paint();b.append(box);}
+      (now.pay||[]).forEach(p=>{const row=el("div","crow"),t=el("div","ctx"),x=btn("cdel");x.append(svg(ICON.x));t.append(el("b",null,rs(p.amt)),el("span",null,[p.date&&shortDate(p.date),p.by].filter(Boolean).join(", ")));x.setAttribute("aria-label","Remove payment");holdTo(x,"","This payment will be removed.",()=>{const cur=recById("cost",id);putRec("cost",{id,pay:(cur.pay||[]).filter(y=>y.id!==p.id)});paint();});row.append(t,x);ul.append(row);});};paint();b.append(box);}
     b.append(pair(pa,pd),pb.wrap);
     formActs(b,"cost",id,()=>{if(!need(nf))return false;const cur=id?recById("cost",id)||{}:{},amt=numOf(pa.input),pay=(cur.pay||[]).slice();if(amt)pay.push({id:uid("p"),amt,date:pd.input.value,by:pb.input.value.trim()});
       putRec("cost",{id:id||uid("cost-"),name:nf.input.value.trim(),amt:numOf(am.input),due:du.input.value,note:nt.input.value.trim(),pay});});
@@ -1742,10 +1855,10 @@ function render(){
   const u=allNames();
   const dl=$("names");dl.innerHTML="";u.forEach(n=>{const o=el("option");o.value=n;dl.append(o);});
   const T=tabs();if(!T.some(t=>t.id===view.tab))view.tab="home";
-  const nav=$("nav");nav.innerHTML="";nav.style.gridTemplateColumns=`repeat(${T.length},1fr)`;
+  const nav=$("nav");nav.innerHTML="";nav.style.gridTemplateColumns=`repeat(${T.length},1fr)`;nav.style.setProperty("--n",T.length);nav.style.setProperty("--i",T.findIndex(t=>t.id===view.tab));
   T.forEach(t=>{const b=btn("");b.append(svg(ICON[t.icon]),el("span",null,t.label));if(view.tab===t.id)b.setAttribute("aria-current","page");b.onclick=()=>go(t.id);nav.append(b);});
-  const back=view.tab==="events"&&view.ev?"‹ Events":view.tab==="team"&&view.person!==null?"‹ Members":view.tab==="manage"&&view.sub?"‹ Manage":"";
-  $("back").hidden=!back;$("back").textContent=back;
+  const back=view.tab==="events"&&view.ev?"Events":view.tab==="team"&&view.person!==null?"Members":view.tab==="manage"&&view.sub?"Manage":"";
+  $("back").hidden=!back;backBtn($("back"),back);
   const titles={home:"Home",events:view.ev?"":"Events",lists:"Lists",manage:(MANAGE.find(m=>m[0]===view.sub)||[0,"Manage"])[1],team:view.person!==null?(view.person||"Unassigned"):"Members",admin:"Admin panel"};
   $("title").textContent=titles[view.tab]||"";
   document.title=(c.title||"Wedding Planner");
@@ -1757,6 +1870,9 @@ function render(){
   $("fab").hidden=!(isAdmin&&(view.tab==="lists"||view.tab==="events")||view.tab==="manage"&&ADDERS[view.sub]);
   const a=seg.querySelector('[aria-pressed="true"]');if(a)a.scrollIntoView({block:"nearest",inline:"center"});
 }
+// iPhone and Android draw the keyboard over the page: tell the CSS how tall it is.
+if(window.visualViewport){const vv=visualViewport,fit=()=>{const k=Math.max(0,innerHeight-vv.height-vv.offsetTop);document.documentElement.style.setProperty("--kb",(vv.scale>1.01||k<80?0:k)+"px");
+  const a=document.activeElement;if(k>80&&a&&a.closest(".panel"))a.scrollIntoView({block:"nearest"});};vv.addEventListener("resize",fit);vv.addEventListener("scroll",fit);}
 $("back").onclick=()=>history.back();
 $("fab").onclick=()=>{if(view.tab==="manage"){(ADDERS[view.sub]||(()=>{}))();return;}if(view.tab==="events"){if(view.ev)openItemEdit(null,{ev:view.ev});else openEventEdit(null);}else openItemEdit(null,{sec:view.sec});};
 $("sync").onclick=()=>toast(statusText||"…");
@@ -1774,16 +1890,16 @@ function gate(){
   const open=()=>{if(app.hidden){lock.hidden=true;app.hidden=false;render();}};
   const shut=t=>{app.hidden=true;lock.hidden=false;msg.textContent=t||"";};
   if(!SHEET_URL){open();return;}
-  if(badCode){okFlag(false);checking=false;b.disabled=false;b.textContent="Open";shut(code?"Wrong code. Please check and try again.":"");return;}
-  if(ready){okFlag(true);checking=false;open();return;}
+  if(badCode){okFlag(false);checking=false;b.disabled=false;b.className="b primary";b.textContent="Open";shut(code?"Wrong code. Please check and try again.":"");return;}
+  if(ready){okFlag(true);if(checking){checking=false;b.className="b primary ok";b.replaceChildren(svg(ICON.check));setTimeout(open,450);return;}open();return;}
   if(okFlag()){open();return;}
-  if(offline){checking=false;b.disabled=false;b.textContent="Open";shut("No internet. Check your network and try again.");return;}
+  if(offline){checking=false;b.disabled=false;b.className="b primary";b.textContent="Open";shut("No internet. Check your network and try again.");return;}
   shut(checking?"Checking code…":"");
 }
 $("lockBtn").onclick=()=>{
   const v=$("lockIn").value.trim();if(!v){$("lockIn").focus();return;}
   code=v;try{localStorage.setItem(KEY+"-code",v);}catch(e){}
-  checking=true;$("lockBtn").disabled=true;$("lockBtn").textContent="Checking…";
+  checking=true;$("lockBtn").disabled=true;$("lockBtn").textContent="Checking…";$("lockBtn").classList.add("busy");
   badCode=false;offline=false;ready=false;synced={items:{},custom:{}};remote={items:null,custom:null};connect();gate();
 };
 $("lockIn").onkeydown=e=>{if(e.key==="Enter")$("lockBtn").click();};
